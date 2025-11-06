@@ -1,51 +1,65 @@
-# Bidon SDK: <br/> Makes the top mobile mediation SDKs more transparent
+# Bidon BidMachine Adapter
 
-<p align="top">
-  <a href="#why-build-bidon">Why?</a> |
-  <a href="#project-goals">Goals</a> |
-  <a href="#getting-started">Getting started</a> |
-  <a href="#join-us">Join us</a>
-</p>
+This is the BidMachine adapter for the Bidon iOS SDK.
 
-**Flexible**
+## Version Information
 
--   Supports of top mediations
--   Available on any mobile platform
--   Easily scalable and customizable
-  
-**Transparent and evolving**
+- **Adapter Version**: 0.11.0.3.5.0
+- **Bidon SDK Version**: 0.11.0
+- **BidMachine SDK Version**: 3.5.0
+- **Minimum iOS Version**: 13.0
 
-- Take a full control over an ad auction
-- Custom integrations are highly welcome
-  
-**Welcoming open-source community**
+## Installation
 
--   Clear goals and priorities with robust governance
--   Community that works to be welcoming, inclusive, and friendly
+### CocoaPods
 
-## Why build Bidon?
+Add the following to your `Podfile`:
 
-Header bidding hasn't conquered the world. **Ad mediations** are still in place, most of them have demand that can't be disabled and could have priority against other demand partners that lead to less transparency, **unfair auctions**, hidden fees and can cut Publisher's revenues. Also, almost all of the companies who run Ad Mediations have their own publishing divisions that compete with their clients and have a huge unfair advantage of using all platform data & the ability to buy any connected audience.
 
-## Project Goals
+### Swift Package Manager
 
-To provide control over advertising auctions to Publishers, while making it fair and transparent. To allow **Publishers**: 
+Add the following dependency to your `Package.swift`:
 
--   Decide how to connect any type of the Demand partner, even multiple Ad Mediators
--   Ability to remove any Demand partner
--   Ability to A/B test different Demand partners, even Ad Mediators
--   To let market players and the community contribute to the solution, to add new partners, new integrations, and new features which are demanded by the industry.
 
-## Docs
+## Usage
 
-Please check out our [documentation](https://docs.bidon.org/docs/sdk/ios/integration) to get started on integrating.
+### Initialization
 
-## Join us
 
-Bidon is committed to a welcoming and inclusive environment where everyone can
-contribute.
+### Configuration Parameters
 
--   Slack
--   Blog
--   Discord
--   Telegram
+The BidMachine adapter accepts the following parameters:
+
+- `source_id` (required): Your BidMachine source ID
+- `price_floor` (optional): Minimum price floor for ad requests
+
+Example configuration:
+
+
+## Supported Ad Formats
+
+- Banner (320x50, 728x90, 300x250)
+- Interstitial
+- Rewarded
+
+## Privacy Compliance
+
+The adapter supports GDPR, CCPA, and COPPA regulations through the Bidon SDK's privacy API.
+
+## Changelog
+
+### Version 0.11.0.3.5.0
+- Updated BidMachine SDK to version 3.5.0
+- Updated Bidon SDK to version 0.11.0
+- Improved error handling
+- Updated API calls to match BidMachine SDK 3.5.0
+
+## License
+
+Apache License 2.0
+
+## Support
+
+For issues and questions, please visit:
+- [Bidon Documentation](https://docs.bidon.org)
+- [BidMachine Documentation](https://docs.bidmachine.io)
