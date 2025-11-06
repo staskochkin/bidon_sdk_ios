@@ -64,17 +64,21 @@ extension BidMachineDemandSourceAdapter: ParameterizedInitializableAdapter {
         parameters: BidMachineParameters,
         completion: @escaping (SdkError?) -> Void
     ) {
-        BidMachineSdk.shared.regulationInfo.populate { builder in
-            builder.withCOPPA(context.regulations.coppa == .yes)
-            builder.withGDPRConsent(context.regulations.gdpr == .applies)
-            _ = context.regulations.usPrivacyString.map(builder.withUSPrivacyString)
-            _ = context.regulations.gdprConsentString.map(builder.withGDPRConsentString)
+        let regulationInfo = BidMachineRegulationInfo()
+        regulationInfo.withCOPPA(context.regulations.coppa == .yes)
+        regulationInfo.withGDPRConsent(context.regulations.gdpr == .applies)
+        if let usPrivacyString = context.regulations.usPrivacyString {
+            regulationInfo.withUSPrivacyString(usPrivacyString)
         }
+        if let gdprConsentString = context.regulations.gdprConsentString {
+            regulationInfo.withGDPRConsentString(gdprConsentString)
+        }
+        BidMachineSdk.shared.regulationInfo = regulationInfo
 
-        BidMachineSdk.shared.populate { builder in
-            builder.withLoggingMode(Logger.level == .verbose)
-            builder.withTestMode(context.isTestMode)
-        }
+        let sdkConfig = BidMachineSdkConfig()
+        sdkConfig.withLoggingMode(Logger.level == .verbose)
+        sdkConfig.withTestMode(context.isTestMode)
+        BidMachineSdk.shared.sdkConfig = sdkConfig
 
         BidMachineSdk.shared.initializeSdk(parameters.sellerId)
         completion(nil)

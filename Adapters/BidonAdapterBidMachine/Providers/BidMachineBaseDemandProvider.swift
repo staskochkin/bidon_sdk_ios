@@ -38,6 +38,7 @@ class BidMachineBaseDemandProvider<AdObject: BidMachineAdProtocol>: NSObject, De
 
     func didFailLoadAd(_ ad: BidMachineAdProtocol, _ error: Error) {
         response?(.failure(.noFill(error.localizedDescription)))
+        response = nil
     }
 
     func didPresentAd(_ ad: BidMachineAdProtocol) {

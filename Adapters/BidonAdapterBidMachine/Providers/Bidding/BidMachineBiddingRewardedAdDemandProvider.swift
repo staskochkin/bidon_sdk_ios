@@ -24,12 +24,13 @@ final class BidMachineBiddingRewardedAdDemandProvider: BidMachineBiddingDemandPr
         var parameters = adUnitExtras.customParameters ?? [String: String]()
         parameters["mediation_mode"] = "bidon"
 
-        let placement = try? BidMachineSdk.shared.placement(from: placementFormat) {
-            $0.withCustomParameters(parameters)
-        }
-
-        guard let placement else {
-            response(.failure(.unspecifiedException("No placement")))
+        let placement: BidMachinePlacement
+        do {
+            placement = try BidMachineSdk.shared.placement(from: placementFormat) { builder in
+                builder.withCustomParameters(parameters)
+            }
+        } catch {
+            response(.failure(.unspecifiedException("Failed to create placement: \(error.localizedDescription)")))
             return
         }
 

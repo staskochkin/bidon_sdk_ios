@@ -23,18 +23,22 @@ where AdObject: BidMachineAdProtocol {
     ) {
         let key = auctionKey.flatMap { $0.isEmpty ? nil : $0 } ?? "default"
         let placementId = biddingTokenExtras.placements?[key] as? String
-        let placement = try? BidMachineSdk.shared.placement(from: placementFormat) {
-            if let placementId {
-                $0.withPlacementId(placementId)
+        
+        let placement: BidMachinePlacement
+        do {
+            placement = try BidMachineSdk.shared.placement(from: placementFormat) { builder in
+                if let placementId {
+                    builder.withPlacementId(placementId)
+                }
+                builder.withCustomParameters([String: Any]())
             }
-            $0.withCustomParameters([String: Any]())
-        }
-        guard let placement else {
-            response(.failure(.unspecifiedException("No placement to generate bidding token")))
+        } catch {
+            response(.failure(.unspecifiedException("Failed to create placement: \(error.localizedDescription)")))
             return
         }
+        
         BidMachineSdk.shared.token(placement: placement) { token in
-            guard let token else {
+            guard let token = token, !token.isEmpty else {
                 response(.failure(.unspecifiedException("BidMachine has not provided bidding token")))
                 return
             }
@@ -43,7 +47,7 @@ where AdObject: BidMachineAdProtocol {
     }
 
     func collectBiddingToken(biddingTokenExtras: BidMachineAdUnitExtras, response: @escaping (Result<String, MediationError>) -> ()) {
-
+        collectBiddingToken(auctionKey: nil, biddingTokenExtras: biddingTokenExtras, response: response)
     }
 
     func load(
